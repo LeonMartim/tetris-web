@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tetris Imperativo Go</title>
+  <link rel="icon" type="image/png" href="start.png">
+  <style>
+    html, body {
+      margin: 0;
+      background: #111;
+      height: 100%;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <script src="wasm_exec.js"></script>
+  <script>
+    const go = new Go();
+
+    WebAssembly.instantiateStreaming(
+      fetch("tetris.wasm"),
+      go.importObject
+    ).then((result) => {
+      go.run(result.instance);
+    });
+  </script>
+  <audio id="bgm" src="bgm.mp3" loop></audio>
+
+    <script>
+    const bgm = document.getElementById("bgm");
+
+    window.addEventListener("keydown", () => {
+        bgm.volume = 0.4;
+        bgm.play();
+    }, { once: true });
+    </script>
+</body>
+</html>
